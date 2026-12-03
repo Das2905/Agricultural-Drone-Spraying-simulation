@@ -1,7 +1,7 @@
 # Autonomous Agricultural Spraying Drone
 
 **A hexacopter that sprays a crop field by itself: it plans its lanes, finds the crop with a custom-trained YOLO
-model, opens each nozzle only over crop, and stops for people and animals in its path.**
+model, pauses spraying over confirmed bare ground, and stops for people and animals in its path.**
 Simulated end to end with **Gazebo Harmonic**, flown by the **PX4** autopilot and commanded over **ROS 2 Jazzy**.
 
 ![ROS 2 Jazzy](https://img.shields.io/badge/ROS_2-Jazzy-22314E?logo=ros)
@@ -16,12 +16,14 @@ Simulated end to end with **Gazebo Harmonic**, flown by the **PX4** autopilot an
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/Das2905/agri-drone-sim/releases/tag/v1.0">▶ Watch the full mission video (2 min 24 s, 1080p)</a></b>
+  <b><a href="https://github.com/Das2905/Agricultural-Drone-Spraying-simulation/releases/tag/v1.0">▶ Watch the full mission video (2 min 24 s, 1080p)</a></b>
 </p>
 
 ---
 
 ## Results of the full mission
+
+[View the coverage map and flight path for this run](docs/media/coverage.png). Each completed simulation writes its metrics to `out/gazebo_px4_ros2/result.json`.
 
 | | |
 |---|---|
