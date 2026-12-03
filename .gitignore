@@ -1,0 +1,27 @@
+# Python environments and caches
+.venv/
+.venv-gz/
+.venv-yolo/
+__pycache__/
+*.pyc
+
+# ROS 2: pixi environment and colcon build output
+ros2/.pixi/
+ros2/ws/build/
+ros2/ws/install/
+ros2/ws/log/
+
+# Generated: Gazebo models and worlds (gazebo/build_world.py), run outputs, videos, YOLO data and runs
+gazebo/models/
+out/
+runs/
+*.mp4
+
+# macOS
+.DS_Store
+
+# ROS 2 workspace sources: cloned by ros2/build_ws.sh
+ros2/ws/src/
+
+# Personal notes, not part of the project
+docs/PROJECT_EXPLAINED_FOR_HR.md

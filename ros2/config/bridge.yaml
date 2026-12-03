@@ -1,0 +1,31 @@
+# ros_gz_bridge: Gazebo topics of the agri_field world <-> ROS 2
+- ros_topic_name: "/clock"
+  gz_topic_name: "/world/agri_field/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/model/agri_hexacopter/odometry"       # ground-truth pose (the companion's RTK-class reference)
+  gz_topic_name: "/model/agri_hexacopter/odometry"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "gz.msgs.Odometry"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/agri/camera"                          # onboard crop camera, 640x360 @ 10 Hz
+  gz_topic_name: "/agri/camera"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/agri/hud"                             # mission dashboard (view it with rqt_image_view)
+  gz_topic_name: "/agri/hud"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/agri/safety_camera"                   # forward camera for people ahead, 640x360 @ 10 Hz
+  gz_topic_name: "/agri/safety_camera"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/agri/safety_depth"                    # forward depth camera (any obstacle ahead), 160x90 32FC1 @ 10 Hz
+  gz_topic_name: "/agri/safety_depth"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS

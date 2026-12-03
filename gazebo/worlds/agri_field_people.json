@@ -1,0 +1,55 @@
+{
+ "walkers": [
+  {
+   "name": "worker_fallow",
+   "a": [
+    35.0,
+    -12.0
+   ],
+   "b": [
+    35.0,
+    53.0
+   ],
+   "speed": 0.9,
+   "delay": 109.2,
+   "loop": false
+  },
+  {
+   "name": "worker_track",
+   "a": [
+    4.0,
+    -9.2
+   ],
+   "b": [
+    66.0,
+    -9.2
+   ],
+   "speed": 1.1,
+   "delay": 20.0,
+   "loop": true
+  }
+ ],
+ "standing": [
+  {
+   "name": "operator",
+   "model": "Standing person",
+   "x": -13.2,
+   "y": -10.6,
+   "yaw": 0.75
+  },
+  {
+   "name": "visitor_yard",
+   "model": "Casual female",
+   "x": -24.5,
+   "y": -2.0,
+   "yaw": -0.4
+  },
+  {
+   "name": "visitor_track",
+   "model": "Walking person",
+   "x": 24.0,
+   "y": 50.5,
+   "yaw": -1.4
+  }
+ ]
+}
