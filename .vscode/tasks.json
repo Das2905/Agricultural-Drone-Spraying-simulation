@@ -1,0 +1,174 @@
+{
+    // Agricultural spraying mission: Gazebo Harmonic (PX4 pixi environment) + PX4 SITL + ROS 2 Jazzy.
+    // On macOS the Gazebo server and GUI must run as separate processes.
+    "version": "2.0.0",
+    "options": {
+        "env": {
+            "PIXI_MANIFEST": "${env:HOME}/PX4-Autopilot/Tools/setup/macos/pixi.toml"
+        }
+    },
+    "tasks": [
+        // ---------------------------------------------------------------- spraying mission: PX4 commanded through ROS 2
+        {
+            "label": "Agri: Run full simulation (one command)",
+            "detail": "gazebo/run_sim.sh: Gazebo server -> GUI -> PX4 -> ROS 2 + mission, each started when the one before is ready",
+            "type": "shell",
+            "command": "gazebo/run_sim.sh",
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "group": "agri", "focus": true }
+        },
+        {
+            "label": "Agri: Run full simulation, headless",
+            "type": "shell",
+            "command": "gazebo/run_sim.sh --headless",
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "group": "agri", "focus": true }
+        },
+        {
+            "label": "Agri ROS 2: Full mission (Gazebo + GUI + PX4 + ROS 2)",
+            "dependsOn": ["Agri: Gazebo server", "Agri: Gazebo GUI", "Agri: PX4 SITL", "Agri ROS 2: Agent + bridge + companion"],
+            "dependsOrder": "parallel",
+            "problemMatcher": []
+        },
+        {
+            "label": "Agri ROS 2: Full mission + record video",
+            "detail": "Same as the full mission, with the chase camera and onboard camera recorded to out/gazebo_px4_ros2/video",
+            "dependsOn": ["Agri: Gazebo server", "Agri: Gazebo GUI", "Agri: PX4 SITL", "Agri ROS 2: Agent + bridge + companion (record)"],
+            "dependsOrder": "parallel",
+            "problemMatcher": []
+        },
+        {
+            "label": "Agri: Gazebo server",
+            "detail": "agri_field.sdf: hexacopter with IMU/baro/mag/GNSS for PX4, 3D crop field, wind, spray plumes",
+            "type": "shell",
+            "command": "gazebo/gzenv.sh gz sim -s -r -v 2 gazebo/worlds/agri_field.sdf",
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "group": "agri" }
+        },
+        {
+            "label": "Agri: Gazebo GUI",
+            "type": "shell",
+            "command": "sleep 4 && gazebo/gzenv.sh gz sim -g -v 2",
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "group": "agri" }
+        },
+        {
+            "label": "Agri: PX4 SITL",
+            "detail": "PX4 attaches to the drone in the running world (airframe 4101); pxh> shell in this terminal",
+            "type": "shell",
+            "command": "sleep 6 && gazebo/px4_sitl.sh",
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "group": "agri" }
+        },
+        {
+            "label": "Agri ROS 2: Agent + bridge + companion",
+            "detail": "ros2 launch: Micro XRCE-DDS Agent (PX4 <-> DDS), ros_gz_bridge (cameras, odometry), YOLO detector, companion node",
+            "type": "shell",
+            "command": "sleep 14 && ros2/run.sh ros2 launch ros2/launch/agri_px4.launch.py",
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "group": "agri", "focus": true }
+        },
+        {
+            "label": "Agri ROS 2: Agent + bridge + companion (record)",
+            "type": "shell",
+            "command": "sleep 14 && ros2/run.sh ros2 launch ros2/launch/agri_px4.launch.py record:=true",
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "group": "agri", "focus": true }
+        },
+        {
+            "label": "Agri: Render mission video",
+            "detail": "out/gazebo_px4_ros2/agri_drone_mission_gazebo_px4_ros2.mp4 from the last recorded run (a few minutes)",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/python gazebo/render_video.py out/gazebo_px4_ros2",
+            "problemMatcher": []
+        },
+        {
+            "label": "Agri ROS 2: Topic list",
+            "type": "shell",
+            "command": "ros2/run.sh ros2 topic list -t",
+            "problemMatcher": []
+        },
+        {
+            "label": "Agri: Build Gazebo world",
+            "detail": "Regenerate gazebo/models, gazebo/worlds and the PX4 airframe from cad/ and out/field_* (run after sim/field.py or a CAD change)",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv-gz/bin/python gazebo/build_world.py",
+            "problemMatcher": []
+        },
+        {
+            "label": "Agri YOLO: Capture training images",
+            "detail": "Headless Gazebo (partition agri_data): 1,400 crop-camera + 1,000 forward-camera images, auto-labelled, into out/yolo_dataset",
+            "type": "shell",
+            "command": "export GZ_PARTITION=agri_data; (gazebo/gzenv.sh gz sim -s -r -v 1 gazebo/worlds/agri_field.sdf &) ; sleep 25; D=out/yolo_dataset; gazebo/gzenv.sh .venv-gz/bin/python gazebo/yolo/capture_dataset.py $D 1400 --check 20 && pkill -f agri_field.sdf; sleep 3; (gazebo/gzenv.sh gz sim -s -r -v 1 gazebo/worlds/agri_field.sdf &) ; sleep 25; gazebo/gzenv.sh .venv-gz/bin/python gazebo/yolo/capture_dataset.py $D 1000 --forward; pkill -f agri_field.sdf",
+            "problemMatcher": []
+        },
+        {
+            "label": "Agri YOLO: Train + export ONNX",
+            "detail": "YOLO11n on out/yolo_dataset (Apple GPU), writes gazebo/yolo/agri_yolo.onnx for the detector node",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv-yolo/bin/python gazebo/yolo/train.py",
+            "problemMatcher": []
+        },
+        {
+            "label": "Agri: Build PX4 SITL",
+            "detail": "make px4_sitl in ~/PX4-Autopilot (only needed once, or after updating PX4)",
+            "type": "shell",
+            "command": "cd \"$HOME/PX4-Autopilot\" && source .venv/bin/activate && make px4_sitl",
+            "problemMatcher": []
+        },
+        {
+            "label": "Agri ROS 2: Install environment + build workspace",
+            "detail": "ROS 2 Jazzy (RoboStack) in ros2/.pixi, then px4_msgs + Micro XRCE-DDS Agent in ros2/ws (once)",
+            "type": "shell",
+            "command": "/opt/homebrew/bin/pixi install --manifest-path ros2/pixi.toml && ros2/build_ws.sh",
+            "problemMatcher": []
+        },
+        // ---------------------------------------------------------------- generic Gazebo
+        {
+            "label": "Gazebo: Launch (server + GUI)",
+            "dependsOn": ["Gazebo: Server", "Gazebo: GUI"],
+            "dependsOrder": "parallel",
+            "problemMatcher": []
+        },
+        {
+            "label": "Gazebo: Server",
+            "type": "shell",
+            "command": "/opt/homebrew/bin/pixi run --manifest-path \"$PIXI_MANIFEST\" gz sim -s -r -v 3 ${input:gzWorld}",
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "group": "gazebo" }
+        },
+        {
+            "label": "Gazebo: GUI",
+            "type": "shell",
+            "command": "sleep 3 && /opt/homebrew/bin/pixi run --manifest-path \"$PIXI_MANIFEST\" gz sim -g -v 3",
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "group": "gazebo" }
+        },
+        {
+            "label": "Gazebo: Version",
+            "type": "shell",
+            "command": "/opt/homebrew/bin/pixi run --manifest-path \"$PIXI_MANIFEST\" gz sim --versions",
+            "problemMatcher": []
+        },
+        {
+            "label": "Gazebo: Stop all",
+            "type": "shell",
+            "command": "pkill -f 'ros2 launch' ; pkill -f MicroXRCEAgent ; pkill -f parameter_bridge ; pkill -f 'gazebo/mission.py' ; pkill -f 'px4_sitl_default/bin/px4' ; pkill -f 'gz sim' ; echo 'Gazebo, PX4, ROS 2 and the mission controller stopped'",
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "gzWorld",
+            "type": "pickString",
+            "description": "Gazebo world to load",
+            "options": ["shapes.sdf", "empty.sdf"],
+            "default": "shapes.sdf"
+        }
+    ]
+}

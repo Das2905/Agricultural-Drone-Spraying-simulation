@@ -1,0 +1,5 @@
+ros2/.pixi/
+ros2/ws/build/
+ros2/ws/install/
+ros2/ws/log/
+ros2/ws/src/

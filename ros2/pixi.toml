@@ -1,0 +1,28 @@
+# ROS 2 Jazzy (RoboStack) for the PX4 + Gazebo spraying mission. Project-local: delete ros2/.pixi to remove it.
+#   /opt/homebrew/bin/pixi install --manifest-path ros2/pixi.toml
+[workspace]
+name = "agri-ros2"
+channels = ["robostack-jazzy", "conda-forge"]
+platforms = ["osx-arm64"]
+
+[dependencies]
+python = "3.12.*"
+ros-jazzy-ros-base = "*"
+ros-jazzy-ros-gz-bridge = "*"
+ros-jazzy-vision-msgs = "*"
+libabseil = "20260526.*"            # the abseil ros_gz_bridge was linked against
+ros-jazzy-rosidl-default-generators = "*"
+colcon-common-extensions = "*"
+compilers = "*"
+cmake = "*"
+ninja = "*"
+make = "*"
+pkg-config = "*"
+setuptools = "*"
+numpy = "*"
+scipy = "*"
+py-opencv = "*"
+pillow = "*"
+gz-transport13 = "*"
+gz-msgs10 = "*"
+
