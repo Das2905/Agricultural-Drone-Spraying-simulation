@@ -25,3 +25,21 @@ ros2/ws/src/
 
 # Personal notes, not part of the project
 docs/PROJECT_EXPLAINED_FOR_HR.md
+
+# Agent planning log (local record of the AI-assisted work)
+PLANNING.md
+
+# AI coding assistants: Claude Code and GitHub Copilot config, instructions, prompts and chat history
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.md
+.mcp.json
+AGENTS.md
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.github/chatmodes/
+.copilot/
+.vscode/mcp.json
+.specstory/
