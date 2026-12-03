@@ -1,7 +1,7 @@
 # Autonomous Agricultural Spraying Drone
 
-**A hexacopter that sprays a crop field by itself: it plans its lanes, finds the crop with a YOLO model it was trained
-for, opens each nozzle only over crop, and stops for people and animals in its path.**
+**A hexacopter that sprays a crop field by itself: it plans its lanes, finds the crop with a custom-trained YOLO
+model, opens each nozzle only over crop, and stops for people and animals in its path.**
 Simulated end to end with **Gazebo Harmonic**, flown by the **PX4** autopilot and commanded over **ROS 2 Jazzy**.
 
 ![ROS 2 Jazzy](https://img.shields.io/badge/ROS_2-Jazzy-22314E?logo=ros)
@@ -16,7 +16,7 @@ Simulated end to end with **Gazebo Harmonic**, flown by the **PX4** autopilot an
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/Das2905/agri-drone-sim/releases/tag/v1.0">▶ Watch the full mission video (2.5 min, 1080p)</a></b>
+  <b><a href="https://github.com/Das2905/agri-drone-sim/releases/tag/v1.0">▶ Watch the full mission video (2 min 24 s, 1080p)</a></b>
 </p>
 
 ---
@@ -134,7 +134,8 @@ After a `--record` run, build the video with `.venv/bin/python gazebo/render_vid
 | **Gazebo Python (world builder)** | `~/PX4-Autopilot/Tools/setup/macos/.pixi/envs/default/bin/python -m venv --system-site-packages .venv-gz && .venv-gz/bin/pip install opencv-python-headless scipy` |
 | **YOLO training (optional)** | `uv venv --python 3.12 .venv-yolo && uv pip install --python .venv-yolo ultralytics onnx onnxslim` |
 
-Then generate the field and the Gazebo models (they are not committed, being generated):
+Then generate the field and the Gazebo models (they are built from the project data, so they are not in the
+repository):
 
 ```bash
 cd sim && ../.venv/bin/python field.py && cd ..      # out/field_tex.npy, out/field_plants.npz
@@ -151,7 +152,8 @@ GZ_PARTITION=agri_data gazebo/gzenv.sh .venv-gz/bin/python gazebo/yolo/capture_d
 ```
 
 Labels come from the scene itself: every plant, weed and person is projected into each rendered image as a 3D
-cylinder. Training ran for 23 epochs on the Apple GPU (MPS), with flips, scale, mosaic and colour augmentation.
+cylinder (`--people` adds frames aimed at people). The committed model was trained on 3,971 such images (3,570 train,
+401 validation) for 23 epochs on the Apple GPU (MPS), with flips, scale, mosaic and colour augmentation.
 
 ---
 
