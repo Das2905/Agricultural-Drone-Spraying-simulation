@@ -43,3 +43,6 @@ AGENTS.md
 .copilot/
 .vscode/mcp.json
 .specstory/
+
+# Editor settings (local)
+.vscode/

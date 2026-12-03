@@ -120,7 +120,7 @@ gazebo/run_sim.sh --record     # also record frames for the mission video
 The launcher stops leftovers of earlier runs, starts each part only when the one before is ready (world clock
 running → PX4 "Ready for takeoff" → ROS 2 launch), and prints whether the mission completed. Results go to
 `out/gazebo_px4_ros2/result.json` (metrics), `coverage.png` and `log.npz` (50 Hz telemetry); logs go to
-`$AGRI_LOG` (default `/tmp/agri_sim`). In VS Code the same commands are under **Terminal → Run Task → Agri: …**.
+`$AGRI_LOG` (default `/tmp/agri_sim`).
 
 After a `--record` run, build the video with `.venv/bin/python gazebo/render_video.py`.
 
