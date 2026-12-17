@@ -1,8 +1,12 @@
-# Autonomous Agricultural Spraying Drone
+# HexaDrop · Autonomous crop spraying with PX4
 
-**A hexacopter that sprays a crop field by itself: it plans its lanes, finds the crop with a custom-trained YOLO
-model, pauses spraying over confirmed bare ground, and stops for people and animals in its path.**
-Simulated end to end with **Gazebo Harmonic**, flown by the **PX4** autopilot and commanded over **ROS 2 Jazzy**.
+**In a 6.4-minute Gazebo mission, 99.8% of 7,530 plants received at least 80% of the target dose.** The hexacopter tracked 13 lanes at 4 m/s with 3.5 cm RMS cross-track error.
+
+I designed the six-arm airframe in 2023 for a 15 L payload. In 2026 I used the CAD mass, centre of gravity and inertia to build the PX4 simulation model. The airframe remains unbuilt.
+
+A 50 Hz ROS 2 controller sends flight commands to PX4. A downward camera helps the controller distinguish bare ground from missed detections, while a separate check stops the aircraft for people or animals in its path.
+
+[Results of the full mission](#results-of-the-full-mission) · [How it works](#how-it-works) · [Run it](#run-it) · [Mechanical design](https://das2905.github.io/projects/hexadrop.html) · [Robotics](https://das2905.github.io/projects/spraying-drone-autonomy.html) · [All projects](https://github.com/Das2905)
 
 ![ROS 2 Jazzy](https://img.shields.io/badge/ROS_2-Jazzy-22314E?logo=ros)
 ![PX4 SITL](https://img.shields.io/badge/PX4-SITL-0D47A1)
