@@ -2,7 +2,7 @@
 
 **In a 6.4-minute Gazebo mission, 99.8% of 7,530 plants received at least 80% of the target dose.** The hexacopter tracked 13 lanes at 4 m/s with 3.5 cm RMS cross-track error.
 
-I designed the six-arm airframe in 2023 for a 15 L payload. In 2026 I used the CAD mass, centre of gravity and inertia to build the PX4 simulation model. The airframe remains unbuilt.
+I designed the six-arm airframe in SolidWorks from April to July 2023 for a 15 L payload. At 27 kg the estimated thrust-to-weight ratio was 1.91. ANSYS predicted 46 MPa stress in the carbon-fibre arm and a 47.3 Hz first mode. In 2026 I used the CAD mass, centre of gravity and inertia to build the PX4 simulation model. The airframe remains unbuilt.
 
 A 50 Hz ROS 2 controller sends flight commands to PX4. A downward camera helps the controller distinguish bare ground from missed detections, while a separate check stops the aircraft for people or animals in its path.
 
